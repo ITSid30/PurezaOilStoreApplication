@@ -1,0 +1,135 @@
+:host { display:block; }
+
+/* overall fixed height for carousel (responsive) */
+.hero-carousel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #fffde6 100%);
+  /* choose a consistent height; use vh for responsiveness or media queries */
+  --carousel-height: 520px;
+}
+
+.carousel-viewport {
+  width: 100%;
+  height: var(--carousel-height);
+  overflow: hidden;
+  position: relative;
+}
+
+/* slide strip -> single row, will be translated */
+.slides-strip {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 600ms cubic-bezier(.22,.9,.34,1);
+  will-change: transform;
+  /* use GPU-accelerated translate3d (we set via inline style from TS) */
+}
+
+/* each slide occupies full viewport width */
+.slide {
+  flex: 0 0 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 28px 0;
+}
+
+/* inner container to manage left/right columns */
+.slide-inner { height: 100%; align-items: center; }
+
+/* Left text block */
+.left-block {
+  padding-left: 28px;
+}
+
+/* Right product image block: fixed frame */
+.product-frame {
+  width: 360px;                /* fixed box to avoid layout shift */
+  height: 360px;               /* square frame, adjust as needed */
+  margin: 0 auto;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+/* image styling - fixed to frame, rounded */
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+  transform-origin: center;
+  transition: transform 400ms ease;
+}
+
+/* slight zoom on hover */
+.product-frame:hover .product-img {
+  transform: scale(1.03);
+}
+
+/* arrows */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-card-bg);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.arrow.left { left: 18px; }
+.arrow.right { right: 18px; }
+.arrow:hover { background: var(--color-primary); }
+
+/* dots */
+.dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 40;
+}
+.dots button {
+  width: 10px;
+  height: 10px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+.dots button.active { background: var(--color-primary); }
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  :root { --carousel-height: 560px; }
+  .product-frame { width: 300px; height: 300px; }
+  .left-block { padding-left: 12px; }
+  .display-5 { font-size: 1.9rem; }
+}
+
+@media (max-width: 575.98px) {
+  :root { --carousel-height: 700px; }
+  .slide-inner { flex-direction: column; padding: 12px; }
+  .left-block { text-align: center; padding: 0 10px; }
+  .product-frame { width: 260px; height: 260px; margin-top: 18px; }
+}

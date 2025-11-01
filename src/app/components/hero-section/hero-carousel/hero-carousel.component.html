@@ -1,0 +1,38 @@
+<div class="hero-carousel">
+  <div class="carousel-viewport">
+    <!-- slides strip -->
+    <div class="slides-strip" [style.transform]="'translate3d(' + (-current * 100) + '%,0,0)'">
+      <div class="slide" *ngFor="let s of slides; let i = index" [attr.data-index]="i">
+        <div class="container slide-inner d-flex flex-column flex-lg-row align-items-center justify-content-between">
+          <div class="col-lg-6 text-center text-lg-start left-block">
+            <div class="meta-row d-flex align-items-center mb-3">
+              <span class="small text-muted me-3">{{ i+1 }} / {{ slides.length }}</span>
+            </div>
+            <h2 class="display-5 fw-bold mb-3">{{ s.title }}</h2>
+            <p class="lead mb-4">{{ s.subtitle }}</p>
+            <button class="btn btn-primary px-4 py-2" (click)="goToLink(s)">Try Now</button>
+          </div>
+
+          <div class="col-lg-5 right-block text-center mt-4 mt-lg-0">
+            <div class="product-frame shadow-soft">
+              <img [src]="s.image" [alt]="s.title" loading="lazy" class="product-img" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- arrows -->
+  <button class="arrow left" (click)="prev()" [attr.aria-label]="'Previous slide'">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+  <button class="arrow right" (click)="next()" [attr.aria-label]="'Next slide'">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <!-- pagination dots (optional) -->
+  <div class="dots">
+    <button *ngFor="let _ of slides; let idx = index" [class.active]="idx === current" (click)="current = idx" [attr.aria-label]="'Go to slide ' + (idx + 1)"></button>
+  </div>
+</div>

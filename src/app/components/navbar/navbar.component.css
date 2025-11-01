@@ -1,0 +1,14 @@
+.search-bar {
+  background: var(--color-card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.search-bar input {
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.search-bar button {
+  border: none;
+}

@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Lora:wght@400;700&display=swap');
+
+:root {
+  /* Colors */
+  --color-bg: #fffef9;
+  --color-primary: #F9CC0B;   /* sunflower yellow */
+  --color-primary-dark: #D4A10B;
+  --color-accent: #FCE68C;
+  --color-text: #2E2E2E;
+  --color-muted: #7C7C7C;
+  --color-card-bg: #ffffff;
+  --color-banner-bg: #fffbe0;
+
+  /* Fonts */
+  --font-sans: 'Poppins', sans-serif;
+  --font-serif: 'Lora', serif;
+
+  /* Sizing and radius */
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Global resets */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+p, small {
+  font-family: var(--font-serif);
+  color: var(--color-muted);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border: none;
+  color: #000;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: scale(1.02);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow);
+}
