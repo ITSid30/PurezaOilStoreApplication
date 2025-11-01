@@ -1,0 +1,52 @@
+.scroll-row {
+  overflow: hidden;
+  position: relative;
+  /* background-color: #445c32; */ /* dark olive tone */
+  /* color: #fff; */
+  background-color: var(--color-primary-dark, #2e7d32);
+  color: var(--color-bg, #fffef9);
+  width: 100%;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-left linear infinite;
+}
+
+.scroll-content {
+  display: flex;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  font-size: 0.95rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+/* Smooth continuous animation */
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Optional styling for hover pause */
+.scroll-row:hover .scroll-track {
+  animation-play-state: paused;
+}
+
+/* Responsive text scaling */
+@media (max-width: 768px) {
+  .info-item {
+    font-size: 0.85rem;
+    padding: 0 1.2rem;
+  }
+}

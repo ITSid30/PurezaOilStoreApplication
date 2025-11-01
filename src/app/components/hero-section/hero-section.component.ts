@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { HeroCarouselComponent } from './hero-carousel/hero-carousel.component';
+import { ScrollingInfoRowComponent } from './scrolling-info-row/scrolling-info-row.component';
 
 @Component({
   selector: 'app-hero-section',
   standalone: true,
-  imports: [HeroCarouselComponent],
+  imports: [HeroCarouselComponent, ScrollingInfoRowComponent],
   templateUrl: './hero-section.component.html',
   styleUrl: './hero-section.component.css'
 })
@@ -34,5 +35,16 @@ export class HeroSectionComponent {
       image: 'assets/oilBottle.png',
       link: '/product/groundnut-oil'
     }
+  ];
+
+  public movingRowItems = [
+    'Cold-Pressed Oils',
+    'Chemical-Free Extraction',
+    'Vitamin-Rich & Natural',
+    'Sustainably Sourced',
+    'No Preservatives',
+    'Pure & Authentic',
+    'Locally Produced',
+    'Nutrient Retention Processed'
   ];
 }

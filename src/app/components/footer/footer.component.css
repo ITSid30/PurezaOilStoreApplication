@@ -1,0 +1,36 @@
+.footer-section {
+  background-color: var(--color-dark-yellow, #d6a30e);
+  color: #fffef9;
+}
+
+.footer-link {
+  color: #fffef9;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 6px;
+  transition: opacity 0.2s ease;
+}
+.footer-link:hover {
+  opacity: 0.8;
+}
+
+.social-link {
+  font-size: 1.2rem;
+  color: #fffef9;
+  transition: transform 0.2s ease;
+}
+.social-link:hover {
+  transform: scale(1.1);
+  color: #fff;
+}
+
+hr {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive tweak */
+@media (max-width: 768px) {
+  .footer-section {
+    text-align: center;
+  }
+}

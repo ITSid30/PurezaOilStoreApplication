@@ -1,0 +1,96 @@
+.product-card {
+  border: none;
+  border-radius: 18px;
+  background: var(--color-bg, #fffdf5);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;       /* ensures proper layout */
+  height: 100%;                 /* allow grid to control equal height */
+  min-height: 360px;            /* uniform base height */
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Image wrapper */
+.image-wrapper {
+  background: #fff9d9;
+  border-radius: 18px 18px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  height: 160px;                /* fixed height area */
+}
+
+.image-wrapper img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Body */
+.card-body {
+  flex: 1;                      /* fill remaining space equally */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Text and spacing */
+.card-title {
+  font-size: 1.1rem;
+  min-height: 2.6rem;           /* ensure title area is uniform */
+}
+
+.card-text {
+  flex-grow: 1;
+  margin-bottom: 0.75rem;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;        /* limit description lines */
+  -webkit-box-orient: vertical;
+  color: #6c757d;
+}
+
+/* Buttons area */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background-color: var(--color-primary, #ffc107);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-dark-yellow, #b68e00);
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--color-dark-yellow, #b68e00);
+  color: #fff;
+}
+
+/* Equal height grid alignment */
+.row > [class*='col-'] {
+  display: flex;
+}
+
+.row > [class*='col-'] > app-product-card,
+.row > [class*='col-'] > .product-card {
+  flex: 1 1 auto;
+  display: flex;
+}
